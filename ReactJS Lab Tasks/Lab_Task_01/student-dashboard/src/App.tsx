@@ -1,4 +1,6 @@
 import PropTypes from 'prop-types'
+import { BookOpen, ChartNoAxesColumn, UsersRound } from 'lucide-react'
+import StatBadge from './components/StatBadge'
 import DashboardHeader from './components/DashboardHeader'
 import StudentCard from './components/StudentCard'
 import { students as sampleStudents } from './data/students'
@@ -17,6 +19,16 @@ export default function App(props: AppProps) {
 
   const students = props.students ?? sampleStudents
 
+  const totalGpa = students.reduce((sum, student) => sum + student.gpa, 0)
+  const averageGpa = students.length ? (totalGpa / students.length).toFixed(2) : '—'
+  const courseCounts = new Map<string, number>()
+
+  for (const student of students) {
+    for (const { courseName } of student.courses) {
+      courseCounts.set(courseName, (courseCounts.get(courseName) ?? 0) + 1)
+    }
+  }
+
   return (
     <>
       <DashboardHeader
@@ -26,6 +38,21 @@ export default function App(props: AppProps) {
       />
 
       <main className="container">
+        <section className="summary" aria-label="Academic overview">
+          <div className="metric purple">
+            <UsersRound aria-hidden="true" />
+            <dl><StatBadge label="Total students" value={students.length} /></dl>
+          </div>
+          <div className="metric green">
+            <ChartNoAxesColumn aria-hidden="true" />
+            <dl><StatBadge label="Average GPA" value={averageGpa} /></dl>
+          </div>
+          <div className="metric blue">
+            <BookOpen aria-hidden="true" />
+            <dl><StatBadge label="Active courses" value={courseCounts.size} /></dl>
+          </div>
+        </section>
+
         <section id="students" aria-labelledby="directory-heading">
           <h2 id="directory-heading">Student directory</h2>
           <div className="student-grid">
