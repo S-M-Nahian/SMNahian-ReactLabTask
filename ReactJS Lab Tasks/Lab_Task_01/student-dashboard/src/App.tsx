@@ -61,6 +61,18 @@ export default function App(props: AppProps) {
             ))}
           </div>
         </section>
+
+        <section id="courses" aria-labelledby="courses-heading">
+          <h2 id="courses-heading">Course enrollment</h2>
+          <ul className="course-list">
+            {Array.from(courseCounts, ([name, count]) => (
+              <li key={name}>
+                <span>{name}</span>
+                <span>{count} {count === 1 ? 'student' : 'students'}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
     </>
   )
