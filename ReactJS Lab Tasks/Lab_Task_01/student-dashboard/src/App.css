@@ -65,3 +65,51 @@ body:has(#courses:target) nav a[href="#courses"] {
 
 main { padding-bottom: 4rem; }
 main section + section { margin-top: 2.25rem; }
+
+.purple { --tone: #5f43c7; --tint: #eeeaff; }
+.green { --tone: #087357; --tint: #daf7ed; }
+.blue { --tone: #235ebe; --tint: #e5f0ff; }
+.rose { --tone: #ac375f; --tint: #ffe7f0; }
+.amber { --tone: #93500c; --tint: #fff0d7; }
+
+.summary, .student-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.metric, .student-card, .course-list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 3px 8px #17285805;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.metric svg {
+  width: 52px;
+  height: 52px;
+  padding: 13px;
+  border-radius: 14px;
+  color: var(--tone);
+  background: var(--tint);
+}
+
+.stat-badge dt {
+  font-size: var(--small);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.stat-badge dd {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric dd { font-size: 1.625rem; line-height: 1.3; }
