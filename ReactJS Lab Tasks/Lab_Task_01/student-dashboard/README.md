@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# CampusDesk · React Lab 01
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A static student dashboard built with React, TypeScript, Vite and custom CSS. The sample data contains six fictional students enrolled across eight courses.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From the repository root, run these commands in PowerShell.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+Set-Location -LiteralPath 'ReactJS Lab Tasks/Lab_Task_01/student-dashboard'
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open the local URL printed by Vite. Use the navigation links to jump between the overview, student directory and course enrollment.
+
+## How the dashboard works
+
+- `src/data/students.ts` defines the students and their courses. DiceBear generates the avatars locally using Pablo Stanley’s Avataaars.
+- `App.tsx` calculates the average GPA, number of students and enrollment by course.
+- `DashboardHeader` receives the title, tagline and semester.
+- `StudentCard` displays each student’s profile and uses `CourseTag` for enrolled courses.
+- `StatBadge` shows summary figures and individual GPA and credit values.
+- `index.css` defines the design variables. `App.css` applies them to the layout and components.
+
+Each component uses a PropTypes schema to infer its TypeScript props. Development builds call `checkPropTypes` explicitly for runtime feedback in React 19.
+
+## Verify
+
+```powershell
+npm run lint
+npm run build
+npm run preview
+```
+
+With the sample data, the overview should show 6 students, an average GPA of 3.81 and 8 active courses. The directory uses one column on phones, two on tablets and three on wide screens.
