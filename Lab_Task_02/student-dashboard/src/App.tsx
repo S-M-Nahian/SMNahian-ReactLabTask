@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { BookOpen, ChartNoAxesColumn, UsersRound } from 'lucide-react'
 import StatBadge from './components/StatBadge'
@@ -17,7 +18,24 @@ export default function App(props: AppProps) {
     PropTypes.checkPropTypes(appProps, props, 'prop', 'App')
   }
 
-  const students = props.students ?? sampleStudents
+  const sourceStudents = props.students ?? sampleStudents
+  const [students, setStudents] = useState<typeof sourceStudents | null>(null)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setStudents(sourceStudents)
+    }, 1500)
+
+    return () => clearTimeout(timer)
+  }, [sourceStudents])
+
+  if (students === null) {
+    return (
+      <main className="container">
+        <p role="status">Loading students...</p>
+      </main>
+    )
+  }
 
   const totalGpa = students.reduce((sum, student) => sum + student.gpa, 0)
   const averageGpa = students.length ? (totalGpa / students.length).toFixed(2) : '—'
