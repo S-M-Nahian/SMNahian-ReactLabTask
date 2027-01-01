@@ -1,6 +1,7 @@
 import { useContext } from 'react'
 import PropTypes from 'prop-types'
 import { CalendarDays, GraduationCap, Heart, Moon, Sun } from 'lucide-react'
+import { useStudents } from '../context/StudentContext'
 import { ThemeContext } from '../context/ThemeContext'
 
 const headerProps = {
@@ -17,6 +18,7 @@ export default function DashboardHeader(props: HeaderProps) {
     PropTypes.checkPropTypes(headerProps, props, 'prop', 'DashboardHeader')
   }
 
+  const { favoriteIds } = useStudents()
   const themeContext = useContext(ThemeContext)
   if (!themeContext) throw new Error('DashboardHeader requires ThemeProvider')
   const { theme, toggleTheme } = themeContext
@@ -61,7 +63,7 @@ export default function DashboardHeader(props: HeaderProps) {
         </div>
         <span className="favorite-count rose" aria-live="polite">
           <Heart size={18} fill="currentColor" aria-hidden="true" />
-          Favorites: {props.favoriteCount ?? 0}
+          Favorites: {favoriteIds.size}
         </span>
       </div>
     </header>
