@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import PropTypes from 'prop-types'
-import { GraduationCap } from 'lucide-react'
+import { GraduationCap, Heart } from 'lucide-react'
 import CourseTag from './CourseTag'
 import StatBadge from './StatBadge'
 
@@ -21,6 +22,7 @@ export default function StudentCard(props: StudentProps) {
   }
 
   const { name, id, avatar, major, gpa, credits, courses } = props
+  const [isFavorite, setIsFavorite] = useState(false)
 
   return (
     <article className="student-card" aria-labelledby={`student-${id}`}>
@@ -30,6 +32,15 @@ export default function StudentCard(props: StudentProps) {
           <h3 id={`student-${id}`}>{name}</h3>
           <p className="student-id">ID {id}</p>
         </div>
+        <button
+          type="button"
+          className="favorite-button rose"
+          aria-label={`Favorite ${name}`}
+          aria-pressed={isFavorite}
+          onClick={() => setIsFavorite(current => !current)}
+        >
+          <Heart size={20} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
+        </button>
       </div>
 
       <p className="major">
