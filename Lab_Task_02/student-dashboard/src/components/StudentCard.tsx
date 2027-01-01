@@ -14,15 +14,30 @@ const studentProps = {
   courses: PropTypes.arrayOf(PropTypes.shape(CourseTag.propTypes).isRequired).isRequired,
 }
 
-type StudentProps = PropTypes.InferProps<typeof studentProps>
+const cardProps = {
+  ...studentProps,
+  initialFavorite: PropTypes.bool,
+  onFavoriteChange: PropTypes.func,
+}
+
+type StudentProps = PropTypes.InferProps<typeof studentProps> & {
+  initialFavorite?: boolean
+  onFavoriteChange?: (id: number, favorite: boolean) => void
+}
 
 export default function StudentCard(props: StudentProps) {
   if (import.meta.env.DEV) {
-    PropTypes.checkPropTypes(studentProps, props, 'prop', 'StudentCard')
+    PropTypes.checkPropTypes(cardProps, props, 'prop', 'StudentCard')
   }
 
   const { name, id, avatar, major, gpa, credits, courses } = props
-  const [isFavorite, setIsFavorite] = useState(false)
+  const [isFavorite, setIsFavorite] = useState(props.initialFavorite ?? false)
+
+  function toggleFavorite() {
+    const nextFavorite = !isFavorite
+    setIsFavorite(nextFavorite)
+    props.onFavoriteChange?.(id, nextFavorite)
+  }
 
   return (
     <article className="student-card" aria-labelledby={`student-${id}`}>
@@ -37,7 +52,7 @@ export default function StudentCard(props: StudentProps) {
           className="favorite-button rose"
           aria-label={`Favorite ${name}`}
           aria-pressed={isFavorite}
-          onClick={() => setIsFavorite(current => !current)}
+          onClick={toggleFavorite}
         >
           <Heart size={20} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
         </button>
@@ -65,4 +80,4 @@ export default function StudentCard(props: StudentProps) {
   )
 }
 
-StudentCard.propTypes = studentProps
+StudentCard.propTypes = cardProps
