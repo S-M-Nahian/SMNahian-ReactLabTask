@@ -1,15 +1,29 @@
-import { useEffect } from 'react'
-import { BookOpen, ChartNoAxesColumn, LoaderCircle, UsersRound } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { BookOpen, ChartNoAxesColumn, LoaderCircle, UserPlus, UsersRound, X } from 'lucide-react'
+import AddStudentForm from './components/AddStudentForm'
 import StatBadge from './components/StatBadge'
 import DashboardHeader from './components/DashboardHeader'
 import SearchBar from './components/SearchBar'
 import SortControls from './components/SortControls'
 import StudentCard from './components/StudentCard'
-import { useStudents } from './context/StudentContext'
+import { useStudents, type Student } from './context/StudentContext'
 import './App.css'
 
 export default function App() {
   const { students, loading, query, sortBy } = useStudents()
+  const [formOpen, setFormOpen] = useState(false)
+  const [addedStudent, setAddedStudent] = useState<Student | null>(null)
+
+  function handleSuccess(student: Student) {
+    setAddedStudent(student)
+    setFormOpen(false)
+  }
+
+  useEffect(() => {
+    if (!addedStudent) return
+    const timer = setTimeout(() => setAddedStudent(null), 3000)
+    return () => clearTimeout(timer)
+  }, [addedStudent])
 
   const normalizedQuery = query.trim().toLowerCase()
   const visibleStudents = students.filter(student =>
@@ -81,7 +95,25 @@ export default function App() {
         </section>
 
         <section id="students" aria-labelledby="directory-heading">
-          <h2 id="directory-heading">Student directory</h2>
+          <div className="directory-title">
+            <h2 id="directory-heading">Student directory</h2>
+            <button
+              type="button"
+              className="add-student"
+              aria-expanded={formOpen}
+              aria-controls={formOpen ? 'add-student' : undefined}
+              onClick={() => setFormOpen(open => !open)}
+            >
+              {formOpen ? <X size={18} aria-hidden="true" /> : <UserPlus size={18} aria-hidden="true" />}
+              {formOpen ? 'Cancel' : 'Add student'}
+            </button>
+          </div>
+          {formOpen && <AddStudentForm onSuccess={handleSuccess} />}
+          {addedStudent && (
+            <p className="success-message green" role="status">
+              {addedStudent.name} added successfully.
+            </p>
+          )}
           <div className="directory-controls">
             <SearchBar />
             <SortControls />
