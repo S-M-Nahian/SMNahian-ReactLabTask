@@ -7,6 +7,9 @@
   --muted: #59657c;
   --line: #e1e5ef;
   --accent: #5745cc;
+  --solid: #5745cc;
+  --danger: #b42349;
+  color-scheme: light;
   --small: 0.8125rem;
   --body: 0.9375rem;
   --gap: 1.25rem;
@@ -15,6 +18,18 @@
   color: var(--ink);
   background: var(--page);
   line-height: 1.5;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #101423;
+  --surface: #1c2236;
+  --ink: #f1f3fe;
+  --muted: #bdc6de;
+  --line: #38405a;
+  --accent: #b9adff;
+  --solid: #6953d9;
+  --danger: #ff9aae;
 }
 
 * { box-sizing: border-box; }
