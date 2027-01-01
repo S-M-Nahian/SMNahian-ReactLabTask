@@ -54,7 +54,7 @@ export default function StudentCard(props: StudentProps) {
         <StatBadge label="Credits" value={credits} />
       </dl>
 
-      <h4>Enrolled courses</h4>
+      <h4>{courses.length ? 'Enrolled courses' : 'No courses yet'}</h4>
       <ul className="tags">
         {courses.map(course => (
           <li key={course.courseName}>
