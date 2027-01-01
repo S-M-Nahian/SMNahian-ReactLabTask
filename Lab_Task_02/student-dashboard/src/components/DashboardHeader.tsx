@@ -1,10 +1,11 @@
 import PropTypes from 'prop-types'
-import { CalendarDays, GraduationCap } from 'lucide-react'
+import { CalendarDays, GraduationCap, Heart } from 'lucide-react'
 
 const headerProps = {
   title: PropTypes.string.isRequired,
   tagline: PropTypes.string.isRequired,
   semester: PropTypes.string.isRequired,
+  favoriteCount: PropTypes.number,
 }
 
 type HeaderProps = PropTypes.InferProps<typeof headerProps>
@@ -35,8 +36,14 @@ export default function DashboardHeader(props: HeaderProps) {
       </div>
 
       <div className="container introduction">
-        <h1>{props.title}</h1>
-        <p>{props.tagline}</p>
+        <div>
+          <h1>{props.title}</h1>
+          <p>{props.tagline}</p>
+        </div>
+        <span className="favorite-count rose" aria-live="polite">
+          <Heart size={18} fill="currentColor" aria-hidden="true" />
+          Favorites: {props.favoriteCount ?? 0}
+        </span>
       </div>
     </header>
   )
