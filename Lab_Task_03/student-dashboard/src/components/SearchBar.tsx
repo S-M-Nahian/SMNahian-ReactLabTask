@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react'
 import { useStudents } from '../context/StudentContext'
 
-export default function SearchBar(_props: { query?: string, onQueryChange?: (value: string) => void }) {
+export default function SearchBar() {
   const { query, setQuery } = useStudents()
 
   return (
