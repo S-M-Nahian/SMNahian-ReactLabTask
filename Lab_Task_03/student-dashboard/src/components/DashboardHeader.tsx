@@ -1,5 +1,7 @@
+import { useContext } from 'react'
 import PropTypes from 'prop-types'
-import { CalendarDays, GraduationCap, Heart } from 'lucide-react'
+import { CalendarDays, GraduationCap, Heart, Moon, Sun } from 'lucide-react'
+import { ThemeContext } from '../context/ThemeContext'
 
 const headerProps = {
   title: PropTypes.string.isRequired,
@@ -15,6 +17,11 @@ export default function DashboardHeader(props: HeaderProps) {
     PropTypes.checkPropTypes(headerProps, props, 'prop', 'DashboardHeader')
   }
 
+  const themeContext = useContext(ThemeContext)
+  if (!themeContext) throw new Error('DashboardHeader requires ThemeProvider')
+  const { theme, toggleTheme } = themeContext
+  const dark = theme === 'dark'
+
   return (
     <header id="overview">
       <div className="topbar">
@@ -28,10 +35,22 @@ export default function DashboardHeader(props: HeaderProps) {
             <a href="#students">Students</a>
             <a href="#courses">Courses</a>
           </nav>
-          <span className="semester">
-            <CalendarDays size={17} aria-hidden="true" />
-            {props.semester}
-          </span>
+          <div className="header-actions">
+            <span className="semester">
+              <CalendarDays size={17} aria-hidden="true" />
+              {props.semester}
+            </span>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label="Dark mode"
+              aria-pressed={dark}
+              title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {dark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </div>
 
