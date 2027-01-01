@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
-import { BookOpen, ChartNoAxesColumn, UsersRound } from 'lucide-react'
+import { BookOpen, ChartNoAxesColumn, LoaderCircle, UsersRound } from 'lucide-react'
 import StatBadge from './components/StatBadge'
 import DashboardHeader from './components/DashboardHeader'
 import StudentCard from './components/StudentCard'
@@ -31,8 +31,11 @@ export default function App(props: AppProps) {
 
   if (students === null) {
     return (
-      <main className="container">
-        <p role="status">Loading students...</p>
+      <main className="container loading-screen">
+        <p role="status">
+          <LoaderCircle size={28} aria-hidden="true" />
+          Loading students...
+        </p>
       </main>
     )
   }
