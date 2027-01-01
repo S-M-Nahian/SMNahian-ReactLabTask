@@ -1,60 +1,27 @@
-import { useEffect, useState } from 'react'
-import PropTypes from 'prop-types'
+import { useEffect } from 'react'
 import { BookOpen, ChartNoAxesColumn, LoaderCircle, UsersRound } from 'lucide-react'
 import StatBadge from './components/StatBadge'
 import DashboardHeader from './components/DashboardHeader'
 import SearchBar from './components/SearchBar'
-import SortControls, { type SortBy } from './components/SortControls'
+import SortControls from './components/SortControls'
 import StudentCard from './components/StudentCard'
-import { students as sampleStudents } from './data/students'
+import { useStudents } from './context/StudentContext'
 import './App.css'
 
-const appProps = {
-  students: PropTypes.arrayOf(PropTypes.shape(StudentCard.propTypes).isRequired),
-}
-
-type AppProps = PropTypes.InferProps<typeof appProps>
-
-export default function App(props: AppProps) {
-  if (import.meta.env.DEV) {
-    PropTypes.checkPropTypes(appProps, props, 'prop', 'App')
-  }
-
-  const sourceStudents = props.students ?? sampleStudents
-  const [students, setStudents] = useState<typeof sourceStudents | null>(null)
-  const [query, setQuery] = useState('')
-  const [sortBy, setSortBy] = useState<SortBy>('default')
-  const [favoriteIds, setFavoriteIds] = useState(new Set<number>())
-
-  function handleFavoriteChange(id: number, favorite: boolean) {
-    setFavoriteIds(current => {
-      const updated = new Set(current)
-      if (favorite) {
-        updated.add(id)
-      } else {
-        updated.delete(id)
-      }
-      return updated
-    })
-  }
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setStudents(sourceStudents)
-    }, 1500)
-
-    return () => clearTimeout(timer)
-  }, [sourceStudents])
+export default function App() {
+  const {
+    students, loading, query, setQuery, sortBy, setSortBy, favoriteIds, toggleFavorite,
+  } = useStudents()
 
   const normalizedQuery = query.trim().toLowerCase()
-  const visibleStudents = students?.filter(student =>
+  const visibleStudents = students.filter(student =>
     student.name.toLowerCase().includes(normalizedQuery) ||
     student.major.toLowerCase().includes(normalizedQuery),
   )
-  const displayedCount = visibleStudents?.length
+  const displayedCount = visibleStudents.length
 
   useEffect(() => {
-    if (displayedCount === undefined) return
+    if (loading) return
 
     const previousTitle = document.title
     document.title = `Dashboard — ${displayedCount} ${displayedCount === 1 ? 'Student' : 'Students'}`
@@ -62,9 +29,9 @@ export default function App(props: AppProps) {
     return () => {
       document.title = previousTitle
     }
-  }, [displayedCount])
+  }, [displayedCount, loading])
 
-  if (students === null || !visibleStudents) {
+  if (loading) {
     return (
       <main className="container loading-screen">
         <p role="status">
@@ -131,7 +98,7 @@ export default function App(props: AppProps) {
                 key={student.id}
                 {...student}
                 initialFavorite={favoriteIds.has(student.id)}
-                onFavoriteChange={handleFavoriteChange}
+                onFavoriteChange={toggleFavorite}
               />
             ))}
           </div>
@@ -152,5 +119,3 @@ export default function App(props: AppProps) {
     </>
   )
 }
-
-App.propTypes = appProps
