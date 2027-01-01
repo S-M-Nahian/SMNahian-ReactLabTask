@@ -1,22 +1,8 @@
-import PropTypes from 'prop-types'
 import { Search } from 'lucide-react'
+import { useStudents } from '../context/StudentContext'
 
-const searchBarProps = {
-  query: PropTypes.string.isRequired,
-  onQueryChange: PropTypes.func.isRequired,
-}
-
-type SearchBarProps = {
-  query: string
-  onQueryChange: (value: string) => void
-}
-
-export default function SearchBar(props: SearchBarProps) {
-  if (import.meta.env.DEV) {
-    PropTypes.checkPropTypes(searchBarProps, props, 'prop', 'SearchBar')
-  }
-
-  const { query, onQueryChange } = props
+export default function SearchBar(_props: { query?: string, onQueryChange?: (value: string) => void }) {
+  const { query, setQuery } = useStudents()
 
   return (
     <div className="search-bar">
@@ -26,10 +12,8 @@ export default function SearchBar(props: SearchBarProps) {
         aria-label="Search students by name or major"
         placeholder="Search by name or major"
         value={query}
-        onChange={event => onQueryChange(event.target.value)}
+        onChange={event => setQuery(event.target.value)}
       />
     </div>
   )
 }
-
-SearchBar.propTypes = searchBarProps
