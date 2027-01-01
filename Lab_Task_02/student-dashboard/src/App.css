@@ -234,3 +234,31 @@ main section + section { margin-top: 2.25rem; }
   .semester { gap: 0.25rem; }
   .metric dt { font-size: clamp(0.625rem, 3vw, 0.75rem); }
 }
+
+.loading-screen {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.loading-screen p {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.loading-screen svg {
+  color: var(--accent);
+  animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen svg { animation: none; }
+}
