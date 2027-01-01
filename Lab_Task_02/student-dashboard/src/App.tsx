@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import { BookOpen, ChartNoAxesColumn, LoaderCircle, UsersRound } from 'lucide-react'
 import StatBadge from './components/StatBadge'
 import DashboardHeader from './components/DashboardHeader'
+import SearchBar from './components/SearchBar'
 import StudentCard from './components/StudentCard'
 import { students as sampleStudents } from './data/students'
 import './App.css'
@@ -20,6 +21,7 @@ export default function App(props: AppProps) {
 
   const sourceStudents = props.students ?? sampleStudents
   const [students, setStudents] = useState<typeof sourceStudents | null>(null)
+  const [query, setQuery] = useState('')
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -39,6 +41,12 @@ export default function App(props: AppProps) {
       </main>
     )
   }
+
+  const normalizedQuery = query.trim().toLowerCase()
+  const visibleStudents = students.filter(student =>
+    student.name.toLowerCase().includes(normalizedQuery) ||
+    student.major.toLowerCase().includes(normalizedQuery),
+  )
 
   const totalGpa = students.reduce((sum, student) => sum + student.gpa, 0)
   const averageGpa = students.length ? (totalGpa / students.length).toFixed(2) : '—'
@@ -76,8 +84,14 @@ export default function App(props: AppProps) {
 
         <section id="students" aria-labelledby="directory-heading">
           <h2 id="directory-heading">Student directory</h2>
+          <div className="directory-controls">
+            <SearchBar query={query} onQueryChange={setQuery} />
+          </div>
+          {visibleStudents.length === 0 && (
+            <p className="empty-results" role="status">No students found. Try another name or major.</p>
+          )}
           <div className="student-grid">
-            {students.map(student => (
+            {visibleStudents.map(student => (
               <StudentCard key={student.id} {...student} />
             ))}
           </div>
