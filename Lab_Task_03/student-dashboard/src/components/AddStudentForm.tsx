@@ -1,8 +1,32 @@
 import { useState, type FormEvent } from 'react'
+import { useStudents, type Student } from '../context/StudentContext'
 
 const emptyForm = { name: '', id: '', major: '', gpa: '', courses: '' }
 
 type Fields = typeof emptyForm
+
+type Errors = Partial<Record<keyof Fields, string>>
+
+function validate(fields: Fields, students: Student[]) {
+  const errors: Errors = {}
+  const id = fields.id.trim()
+  const gpa = fields.gpa.trim()
+
+  if (!fields.name.trim()) errors.name = 'Enter a full name.'
+  if (!fields.major.trim()) errors.major = 'Enter a major.'
+
+  if (!/^\d+$/.test(id) || !Number.isSafeInteger(Number(id))) {
+    errors.id = 'Enter a numeric student ID.'
+  } else if (students.some(student => student.id === Number(id))) {
+    errors.id = 'This student ID is already in use.'
+  }
+
+  if (!/^(?:\d+\.?\d*|\.\d+)$/.test(gpa) || Number(gpa) > 4) {
+    errors.gpa = 'Enter a GPA between 0 and 4.0.'
+  }
+
+  return errors
+}
 
 const inputs: { name: keyof Fields, label: string, placeholder: string }[] = [
   { name: 'name', label: 'Full Name', placeholder: 'Enter full name' },
@@ -13,10 +37,14 @@ const inputs: { name: keyof Fields, label: string, placeholder: string }[] = [
 ]
 
 export default function AddStudentForm() {
+  const { students } = useStudents()
   const [fields, setFields] = useState<Fields>(emptyForm)
+  const [submitted, setSubmitted] = useState(false)
+  const errors = submitted ? validate(fields, students) : {}
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setSubmitted(true)
   }
 
   return (
@@ -31,9 +59,14 @@ export default function AddStudentForm() {
             inputMode={name === 'id' ? 'numeric' : name === 'gpa' ? 'decimal' : 'text'}
             placeholder={placeholder}
             required={name !== 'courses'}
+            aria-invalid={Boolean(errors[name])}
+            aria-describedby={errors[name] ? `${name}-error` : undefined}
             value={fields[name]}
             onChange={event => setFields({ ...fields, [name]: event.target.value })}
           />
+          {errors[name] && (
+            <small className="field-error" id={`${name}-error`} role="alert">{errors[name]}</small>
+          )}
           {name === 'courses' && <small>Optional. Separate course names with commas.</small>}
         </div>
       ))}
