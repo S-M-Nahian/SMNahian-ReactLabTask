@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { avatar } from '../data/students'
 import { useStudents, type Student } from '../context/StudentContext'
 
 const emptyForm = { name: '', id: '', major: '', gpa: '', courses: '' }
@@ -36,15 +37,39 @@ const inputs: { name: keyof Fields, label: string, placeholder: string }[] = [
   { name: 'courses', label: 'Courses', placeholder: 'Web Design, Calculus, Algorithms' },
 ]
 
-export default function AddStudentForm() {
-  const { students } = useStudents()
+type FormProps = {
+  onSuccess: (student: Student) => void
+}
+
+export default function AddStudentForm({ onSuccess }: FormProps) {
+  const { students, addStudent } = useStudents()
   const [fields, setFields] = useState<Fields>(emptyForm)
   const [submitted, setSubmitted] = useState(false)
   const errors = submitted ? validate(fields, students) : {}
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setSubmitted(true)
+    if (Object.keys(validate(fields, students)).length) {
+      setSubmitted(true)
+      return
+    }
+
+    const id = Number(fields.id)
+    const courseNames = fields.courses.split(',').map(name => name.trim()).filter(Boolean)
+    const student: Student = {
+      name: fields.name.trim(),
+      id,
+      avatar: avatar(String(id)),
+      major: fields.major.trim(),
+      gpa: Number(fields.gpa),
+      credits: 0,
+      courses: Array.from(new Set(courseNames), courseName => ({ courseName, color: 'purple' })),
+    }
+
+    addStudent(student)
+    setFields(emptyForm)
+    setSubmitted(false)
+    onSuccess(student)
   }
 
   return (
