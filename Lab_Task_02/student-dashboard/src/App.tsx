@@ -4,6 +4,7 @@ import { BookOpen, ChartNoAxesColumn, LoaderCircle, UsersRound } from 'lucide-re
 import StatBadge from './components/StatBadge'
 import DashboardHeader from './components/DashboardHeader'
 import SearchBar from './components/SearchBar'
+import SortControls, { type SortBy } from './components/SortControls'
 import StudentCard from './components/StudentCard'
 import { students as sampleStudents } from './data/students'
 import './App.css'
@@ -22,6 +23,7 @@ export default function App(props: AppProps) {
   const sourceStudents = props.students ?? sampleStudents
   const [students, setStudents] = useState<typeof sourceStudents | null>(null)
   const [query, setQuery] = useState('')
+  const [sortBy, setSortBy] = useState<SortBy>('default')
   const [favoriteIds, setFavoriteIds] = useState(new Set<number>())
 
   function handleFavoriteChange(id: number, favorite: boolean) {
@@ -73,6 +75,12 @@ export default function App(props: AppProps) {
     )
   }
 
+  if (sortBy === 'name') {
+    visibleStudents.sort((a, b) => a.name.localeCompare(b.name))
+  } else if (sortBy === 'gpa') {
+    visibleStudents.sort((a, b) => b.gpa - a.gpa)
+  }
+
   const totalGpa = students.reduce((sum, student) => sum + student.gpa, 0)
   const averageGpa = students.length ? (totalGpa / students.length).toFixed(2) : '—'
   const courseCounts = new Map<string, number>()
@@ -112,6 +120,7 @@ export default function App(props: AppProps) {
           <h2 id="directory-heading">Student directory</h2>
           <div className="directory-controls">
             <SearchBar query={query} onQueryChange={setQuery} />
+            <SortControls sortBy={sortBy} onSortChange={setSortBy} />
           </div>
           {visibleStudents.length === 0 && (
             <p className="empty-results" role="status">No students found. Try another name or major.</p>
