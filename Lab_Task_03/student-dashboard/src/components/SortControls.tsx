@@ -8,7 +8,7 @@ const sortOptions = [
 
 export type SortBy = (typeof sortOptions)[number]['value']
 
-export default function SortControls(_props: { sortBy?: SortBy, onSortChange?: (sort: SortBy) => void }) {
+export default function SortControls() {
   const { sortBy, setSortBy } = useStudents()
 
   return (
