@@ -1,4 +1,4 @@
-# CampusDesk · React Lab 02
+# CampusDesk · React Lab 03
 
 An interactive student dashboard built with React, TypeScript, Vite and custom CSS. The sample data contains six fictional students enrolled across eight courses.
 
@@ -7,7 +7,7 @@ An interactive student dashboard built with React, TypeScript, Vite and custom C
 From the repository root, run these commands in PowerShell.
 
 ```powershell
-Set-Location -LiteralPath 'Lab_Task_02/student-dashboard'
+Set-Location -LiteralPath 'Lab_Task_03/student-dashboard'
 npm ci
 npm run dev
 ```
@@ -17,14 +17,16 @@ Open the local URL printed by Vite. Use the navigation links to jump between the
 ## How the dashboard works
 
 - `src/data/students.ts` defines the students and their courses. DiceBear generates the avatars locally using Pablo Stanley’s Avataaars.
-- `App.tsx` simulates a 1.5-second fetch with a timer and cleans it up on unmount. The overview and enrollment totals cover all students.
-- `SearchBar` filters the directory by name or major. The tab title shows the number of matches.
-- `SortControls` selects the original order, alphabetical order or highest GPA first.
-- `StudentCard` toggles a favorite and reports the change to `App`. The selected IDs keep the hearts and the `DashboardHeader` count in sync across searches and sorts. Refreshing the page clears favorites.
-- `StatBadge` shows summary figures and individual GPA and credit values.
-- `index.css` defines the design variables. `App.css` applies them to the layout and components.
+- `ThemeProvider` supplies light and dark themes. Use the moon or sun button in the header to switch.
+- `StudentProvider` loads the class after a 1.5-second delay. It manages the list, search, sorting and favorite IDs. Components read them through `useStudents()`.
+- Search matches a name or major. The tab title counts matches and the overview covers the full class.
+- Choose **Add student** to register a student. Enter a full name, a unique numeric ID, a major and a GPA from 0 to 4. Courses are optional. Separate them with commas.
+- A new student starts with zero credits and a generated avatar. Saving clears the search, resets the form and shows a confirmation for three seconds.
+- **Remove student** immediately removes the profile and its favorite status.
 
-The components use TypeScript props and PropTypes schemas. Development builds call `checkPropTypes` explicitly for runtime feedback in React 19.
+## Browser storage
+
+The student list is saved in `localStorage` under `campusdesk.lab03.students` for the current browser and origin. Refreshing keeps additions and removals, including an empty class. Theme, search, sort order and favorites reset on refresh. If storage is unavailable or the saved list is invalid, the page displays a warning. Use fictional data for this exercise.
 
 ## Verify
 
@@ -43,3 +45,6 @@ To check the interactive features, wait for the spinner to disappear, then follo
 3. Search for `Arif`. The title should show 1 student and the header should still show 1 favorite.
 4. Search for `xyz` to check the empty result and a count of 0 in the title.
 5. Clear the search. Name order should start with Arif. Default order should start with Nadia.
+6. Switch themes and open the registration form. Try ID `2301042` and GPA `4.1` to see both errors.
+7. Use an unused ID, correct the GPA, complete the other required fields and save. Confirm the new profile appears and stays after a refresh.
+8. Remove that profile, refresh again and check the overview totals.
