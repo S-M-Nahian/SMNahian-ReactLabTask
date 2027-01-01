@@ -44,7 +44,25 @@ export default function App(props: AppProps) {
     return () => clearTimeout(timer)
   }, [sourceStudents])
 
-  if (students === null) {
+  const normalizedQuery = query.trim().toLowerCase()
+  const visibleStudents = students?.filter(student =>
+    student.name.toLowerCase().includes(normalizedQuery) ||
+    student.major.toLowerCase().includes(normalizedQuery),
+  )
+  const displayedCount = visibleStudents?.length
+
+  useEffect(() => {
+    if (displayedCount === undefined) return
+
+    const previousTitle = document.title
+    document.title = `Dashboard — ${displayedCount} ${displayedCount === 1 ? 'Student' : 'Students'}`
+
+    return () => {
+      document.title = previousTitle
+    }
+  }, [displayedCount])
+
+  if (students === null || !visibleStudents) {
     return (
       <main className="container loading-screen">
         <p role="status">
@@ -54,12 +72,6 @@ export default function App(props: AppProps) {
       </main>
     )
   }
-
-  const normalizedQuery = query.trim().toLowerCase()
-  const visibleStudents = students.filter(student =>
-    student.name.toLowerCase().includes(normalizedQuery) ||
-    student.major.toLowerCase().includes(normalizedQuery),
-  )
 
   const totalGpa = students.reduce((sum, student) => sum + student.gpa, 0)
   const averageGpa = students.length ? (totalGpa / students.length).toFixed(2) : '—'
