@@ -119,7 +119,11 @@ export default function App() {
             <SortControls />
           </div>
           {visibleStudents.length === 0 && (
-            <p className="empty-results" role="status">No students found. Try another name or major.</p>
+            <p className="empty-results" role="status">
+              {students.length
+                ? 'No students found. Try another name or major.'
+                : 'Use Add student to register your first student.'}
+            </p>
           )}
           <div className="student-grid">
             {visibleStudents.map(student => (
@@ -130,7 +134,8 @@ export default function App() {
 
         <section id="courses" aria-labelledby="courses-heading">
           <h2 id="courses-heading">Course enrollment</h2>
-          <ul className="course-list">
+          {courseCounts.size === 0 && <p className="empty-results">No courses enrolled yet.</p>}
+          <ul className="course-list" hidden={courseCounts.size === 0}>
             {Array.from(courseCounts, ([name, count]) => (
               <li key={name}>
                 <span>{name}</span>
