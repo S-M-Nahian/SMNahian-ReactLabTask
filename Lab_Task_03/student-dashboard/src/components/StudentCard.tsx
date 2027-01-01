@@ -1,6 +1,6 @@
 import { useStudents } from '../context/StudentContext'
 import PropTypes from 'prop-types'
-import { GraduationCap, Heart } from 'lucide-react'
+import { GraduationCap, Heart, Trash2 } from 'lucide-react'
 import CourseTag from './CourseTag'
 import StatBadge from './StatBadge'
 
@@ -22,7 +22,7 @@ export default function StudentCard(props: StudentProps) {
   }
 
   const { name, id, avatar, major, gpa, credits, courses } = props
-  const { favoriteIds, toggleFavorite } = useStudents()
+  const { favoriteIds, toggleFavorite, removeStudent } = useStudents()
   const isFavorite = favoriteIds.has(id)
 
   return (
@@ -62,6 +62,16 @@ export default function StudentCard(props: StudentProps) {
           </li>
         ))}
       </ul>
+
+      <button
+        type="button"
+        className="remove-student"
+        aria-label={`Remove student ${name}`}
+        onClick={() => removeStudent(id)}
+      >
+        <Trash2 size={16} aria-hidden="true" />
+        Remove student
+      </button>
     </article>
   )
 }
