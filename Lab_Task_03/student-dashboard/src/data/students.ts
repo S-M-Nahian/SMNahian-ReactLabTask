@@ -1,7 +1,7 @@
 import { createAvatar } from '@dicebear/core'
 import * as avataaars from '@dicebear/avataaars'
 
-function avatar(seed: string, background: string, options: avataaars.Options) {
+export function avatar(seed: string, background = 'e8e0ff', options: avataaars.Options = {}) {
   return createAvatar(avataaars, {
     seed,
     backgroundColor: [background],
