@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useStudents } from '../context/StudentContext'
 import PropTypes from 'prop-types'
 import { GraduationCap, Heart } from 'lucide-react'
 import CourseTag from './CourseTag'
@@ -31,13 +31,8 @@ export default function StudentCard(props: StudentProps) {
   }
 
   const { name, id, avatar, major, gpa, credits, courses } = props
-  const [isFavorite, setIsFavorite] = useState(props.initialFavorite ?? false)
-
-  function toggleFavorite() {
-    const nextFavorite = !isFavorite
-    setIsFavorite(nextFavorite)
-    props.onFavoriteChange?.(id, nextFavorite)
-  }
+  const { favoriteIds, toggleFavorite } = useStudents()
+  const isFavorite = favoriteIds.has(id)
 
   return (
     <article className="student-card" aria-labelledby={`student-${id}`}>
@@ -52,7 +47,7 @@ export default function StudentCard(props: StudentProps) {
           className="favorite-button rose"
           aria-label={`Favorite ${name}`}
           aria-pressed={isFavorite}
-          onClick={toggleFavorite}
+          onClick={() => toggleFavorite(id)}
         >
           <Heart size={20} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
         </button>
