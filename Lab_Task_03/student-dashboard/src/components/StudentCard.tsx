@@ -14,20 +14,11 @@ const studentProps = {
   courses: PropTypes.arrayOf(PropTypes.shape(CourseTag.propTypes).isRequired).isRequired,
 }
 
-const cardProps = {
-  ...studentProps,
-  initialFavorite: PropTypes.bool,
-  onFavoriteChange: PropTypes.func,
-}
-
-type StudentProps = PropTypes.InferProps<typeof studentProps> & {
-  initialFavorite?: boolean
-  onFavoriteChange?: (id: number, favorite: boolean) => void
-}
+type StudentProps = PropTypes.InferProps<typeof studentProps>
 
 export default function StudentCard(props: StudentProps) {
   if (import.meta.env.DEV) {
-    PropTypes.checkPropTypes(cardProps, props, 'prop', 'StudentCard')
+    PropTypes.checkPropTypes(studentProps, props, 'prop', 'StudentCard')
   }
 
   const { name, id, avatar, major, gpa, credits, courses } = props
@@ -75,4 +66,4 @@ export default function StudentCard(props: StudentProps) {
   )
 }
 
-StudentCard.propTypes = cardProps
+StudentCard.propTypes = studentProps
