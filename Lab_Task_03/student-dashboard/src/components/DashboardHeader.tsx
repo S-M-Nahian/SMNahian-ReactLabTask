@@ -8,7 +8,6 @@ const headerProps = {
   title: PropTypes.string.isRequired,
   tagline: PropTypes.string.isRequired,
   semester: PropTypes.string.isRequired,
-  favoriteCount: PropTypes.number,
 }
 
 type HeaderProps = PropTypes.InferProps<typeof headerProps>
