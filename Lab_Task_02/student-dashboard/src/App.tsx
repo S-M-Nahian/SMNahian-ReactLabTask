@@ -22,6 +22,19 @@ export default function App(props: AppProps) {
   const sourceStudents = props.students ?? sampleStudents
   const [students, setStudents] = useState<typeof sourceStudents | null>(null)
   const [query, setQuery] = useState('')
+  const [favoriteIds, setFavoriteIds] = useState(new Set<number>())
+
+  function handleFavoriteChange(id: number, favorite: boolean) {
+    setFavoriteIds(current => {
+      const updated = new Set(current)
+      if (favorite) {
+        updated.add(id)
+      } else {
+        updated.delete(id)
+      }
+      return updated
+    })
+  }
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -64,6 +77,7 @@ export default function App(props: AppProps) {
         title="Student Dashboard"
         tagline="Explore student profiles, academic progress and course enrollment."
         semester="Fall 2026"
+        favoriteCount={favoriteIds.size}
       />
 
       <main className="container">
@@ -92,7 +106,12 @@ export default function App(props: AppProps) {
           )}
           <div className="student-grid">
             {visibleStudents.map(student => (
-              <StudentCard key={student.id} {...student} />
+              <StudentCard
+                key={student.id}
+                {...student}
+                initialFavorite={favoriteIds.has(student.id)}
+                onFavoriteChange={handleFavoriteChange}
+              />
             ))}
           </div>
         </section>
