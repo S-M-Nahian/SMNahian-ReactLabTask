@@ -9,9 +9,7 @@ import { useStudents } from './context/StudentContext'
 import './App.css'
 
 export default function App() {
-  const {
-    students, loading, query, setQuery, sortBy, setSortBy, favoriteIds, toggleFavorite,
-  } = useStudents()
+  const { students, loading, query, sortBy } = useStudents()
 
   const normalizedQuery = query.trim().toLowerCase()
   const visibleStudents = students.filter(student =>
@@ -64,7 +62,6 @@ export default function App() {
         title="Student Dashboard"
         tagline="Explore student profiles, academic progress and course enrollment."
         semester="Fall 2026"
-        favoriteCount={favoriteIds.size}
       />
 
       <main className="container">
@@ -86,20 +83,15 @@ export default function App() {
         <section id="students" aria-labelledby="directory-heading">
           <h2 id="directory-heading">Student directory</h2>
           <div className="directory-controls">
-            <SearchBar query={query} onQueryChange={setQuery} />
-            <SortControls sortBy={sortBy} onSortChange={setSortBy} />
+            <SearchBar />
+            <SortControls />
           </div>
           {visibleStudents.length === 0 && (
             <p className="empty-results" role="status">No students found. Try another name or major.</p>
           )}
           <div className="student-grid">
             {visibleStudents.map(student => (
-              <StudentCard
-                key={student.id}
-                {...student}
-                initialFavorite={favoriteIds.has(student.id)}
-                onFavoriteChange={toggleFavorite}
-              />
+              <StudentCard key={student.id} {...student} />
             ))}
           </div>
         </section>
