@@ -55,7 +55,26 @@ body:has(#courses:target) nav a[href="#courses"] {
   color: var(--muted);
 }
 
-.introduction { padding-block: 2.25rem 1.5rem; }
+.introduction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 2.25rem 1.5rem;
+}
+
+.favorite-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--tone);
+  background: var(--tint);
+}
 
 .introduction p {
   margin-top: 0.5rem;
